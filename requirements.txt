@@ -1,0 +1,15 @@
+# Phase 1 runtime dependencies. All versions pinned for reproducible installs.
+# Upgrade deliberately: change one pin, run the full test suite, commit.
+
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+python-multipart==0.0.20
+structlog==24.4.0
+httpx==0.28.1
+tenacity==9.0.0
+apscheduler==3.10.4

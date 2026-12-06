@@ -1,0 +1,36 @@
+name: portfolio-impact
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: pia-db
+    environment:
+      POSTGRES_USER: pia
+      POSTGRES_PASSWORD: pia_local_only
+      POSTGRES_DB: pia
+    ports:
+      - "5432:5432"
+    volumes:
+      - pia-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pia -d pia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: pia-api
+    env_file: .env.example
+    environment:
+      PIA_DATABASE_URL: postgresql+psycopg://pia:pia_local_only@db:5432/pia
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pia-db-data:
